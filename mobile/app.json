@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "SyncTask AI",
+    "slug": "synctask-ai",
+    "scheme": "synctask",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "backgroundColor": "#111827"
+    },
+    "android": {
+      "package": "com.synctask.ai",
+      "adaptiveIcon": {
+        "backgroundColor": "#111827"
+      }
+    },
+    "plugins": ["expo-router"],
+    "extra": {
+      "apiUrl": "http://10.0.2.2:4000"
+    }
+  }
+}
