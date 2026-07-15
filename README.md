@@ -7,7 +7,7 @@ Real-time collaborative task workspace for a Dev team (4 members) and QA team (2
 **Backend** (`backend/`) — Node.js + Express + Mongoose + Socket.io
 - JWT auth with refresh-token rotation (`/auth/login`, `/auth/refresh`, `/auth/logout`)
 - MongoDB models: `User`, `Workspace`, `Task` (subtasks embedded on the task document)
-- Server-authoritative Socket.io layer: every task mutation (`task:create`, `task:update_status`, `task:assign`, `task:subtask_toggle`) is validated server-side against a role-aware status transition table, persisted, then broadcast as `task:created`/`task:updated` to everyone in that workspace's room — this is what makes "User A updates, User B sees it instantly" work with no polling.
+- Server-authoritative Socket.io layer: every task mutation (`task:create`, `task:update_status`, `task:assign`, `task:subtask_toggle`) is validated server-side against a role-aware status transition table, persisted, then broadcast as `task:created`/`task:updated` to everyone in that workspace's room —  this is what makes "User A updates, User B sees it instantly" work with no polling.
 - REST `GET /tasks`, `GET /tasks/:id`, `GET /workspace/members` — used for initial load and reconnect reconciliation only; all writes go through sockets.
 - Seed script creates 1 workspace, 4 Dev users (`dev1`–`dev4`), 2 QA users (`qa1`–`qa2`), all `@synctask.demo`, password `password123`, plus one sample task with subtasks.
 
